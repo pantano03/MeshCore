@@ -29,6 +29,17 @@ public:
 #endif
 
   uint16_t getBattMilliVolts() override {
+#ifndef WIO_1W_USB_REPORTS_FULL
+#define WIO_1W_USB_REPORTS_FULL 1
+#endif
+#if WIO_1W_USB_REPORTS_FULL
+    // On USB/external power, report a full battery. Run with no battery
+    // (e.g. on a car USB adapter), the charger keeps probing for one and the
+    // VBAT reading swings up and down. Note: this also hides the real level
+    // of a battery that is charging. Build with -D WIO_1W_USB_REPORTS_FULL=0
+    // to read the real voltage on USB.
+    if (isExternalPowered()) return 4200;
+#endif
     int adcvalue = 0;
     analogReadResolution(12);
     analogReference(AR_INTERNAL);
