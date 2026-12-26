@@ -3,6 +3,10 @@
 
 #include "WioTrackerL1Board.h"
 
+// defined in target.cpp: re-maps the TX power setting for the new PA state
+void wio1wOnPaChanged();
+void wio1wDescribePa(char* reply);
+
 void WioTrackerL1Board::begin() {
   NRF52BoardDCDC::begin();
   btn_prev_state = HIGH;
@@ -35,6 +39,7 @@ void WioTrackerL1Board::begin() {
 bool WioTrackerL1Board::setLoRaFemPaGainEnabled(bool enable) {
   _is_pa_enabled = enable;
   digitalWrite(SX126X_POWER_EN, enable ? HIGH : LOW);   // enable/disable the 1W PA
+  wio1wOnPaChanged();
   return true;
 }
 
@@ -58,6 +63,10 @@ bool WioTrackerL1Board::handleCommand(const char* command, uint32_t sender_times
     return true;
   }
 
+  if (strcmp(command, "get radio.pa") == 0) {
+    wio1wDescribePa(reply);
+    return true;
+  }
   if (strcmp(command, "get radio.fem.txgain") == 0) {
     sprintf(reply, "> %s", isLoRaFemPaGainEnabled() ? "on" : "off");
     return true;

@@ -11,9 +11,9 @@ protected:
   KeyValueStore* _prefs = NULL;
 
   bool setLoRaFemPaGainEnabled(bool enable);
-  bool isLoRaFemPaGainEnabled() const { return _is_pa_enabled; }
 
 public:
+  bool isLoRaFemPaGainEnabled() const { return _is_pa_enabled; }
   WioTrackerL1Board() : NRF52Board("WioTrackerL1_OTA") {}
   void begin();
   void attachDynamicPrefs(KeyValueStore* prefs);

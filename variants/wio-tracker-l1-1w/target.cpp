@@ -35,6 +35,17 @@ bool radio_init() {
   return radio.std_init(&SPI);
 }
 
+void wio1wOnPaChanged() {
+  radio_driver.reapplyTxPower();
+}
+
+void wio1wDescribePa(char* reply) {
+  sprintf(reply, "> pa %s, tx setting %d, sx1262 drive %d, est. output %d dBm",
+          board.isLoRaFemPaGainEnabled() ? "on" : "off",
+          (int)radio_driver.getRequestedTxPower(), (int)radio_driver.getDriveDbm(),
+          (int)radio_driver.getEstimatedOutputDbm());
+}
+
 mesh::LocalIdentity radio_new_identity() {
   RadioNoiseListener rng(radio);
   return mesh::LocalIdentity(&rng);  // create new random identity

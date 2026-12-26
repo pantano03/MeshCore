@@ -5,6 +5,7 @@
 #include <helpers/radiolib/RadioLibWrappers.h>
 #include <WioTrackerL1Board.h>
 #include <helpers/radiolib/CustomSX1262Wrapper.h>
+#include "WioL1_1W_SX1262Wrapper.h"
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/ArduinoHelpers.h>
 #include <helpers/sensors/EnvironmentSensorManager.h>
