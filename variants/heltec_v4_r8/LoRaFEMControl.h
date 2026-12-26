@@ -1,6 +1,7 @@
 #pragma once
 
 typedef enum {
+  GC1109_PA,     // not fitted on R8; listed so the shared HeltecV4FemSX1262Wrapper compiles
   KCT8103L_PA,
   OTHER_FEM_TYPES
 } LoRaFEMType;

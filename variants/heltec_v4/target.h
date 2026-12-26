@@ -5,6 +5,8 @@
 #include <helpers/radiolib/RadioLibWrappers.h>
 #include <HeltecV4Board.h>
 #include <helpers/radiolib/CustomSX1262Wrapper.h>
+#include <helpers/radiolib/HeltecV4FemSX1262Wrapper.h>
+typedef HeltecV4FemSX1262Wrapper<HeltecV4Board> HeltecV4Wrapper;
 #include <helpers/AutoDiscoverRTCClock.h>
 #include <helpers/SensorManager.h>
 #include <helpers/sensors/EnvironmentSensorManager.h>

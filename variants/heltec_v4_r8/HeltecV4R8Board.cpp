@@ -1,5 +1,8 @@
 #include "HeltecV4R8Board.h"
 
+// defined in target.cpp: FEM, TX setting, SX1262 drive and estimated output
+void heltecV4DescribePa(char* reply);
+
 void HeltecV4R8Board::begin() {
   ESP32Board::begin();
 
@@ -109,6 +112,10 @@ void HeltecV4R8Board::attachDynamicPrefs(KeyValueStore* prefs) {
 }
 
 bool HeltecV4R8Board::handleCommand(const char* command, uint32_t sender_timestamp, char* reply) {
+  if (strcmp(command, "get radio.pa") == 0) {
+    heltecV4DescribePa(reply);
+    return true;
+  }
   if (strcmp(command, "get radio.fem.rxgain") == 0) {
     if (!loRaFEMControl.isLnaCanControl()) {
       strcpy(reply, "Error: unsupported");

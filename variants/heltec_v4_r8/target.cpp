@@ -42,6 +42,10 @@ bool radio_init() {
 #endif
 }
 
+void heltecV4DescribePa(char* reply) {
+  radio_driver.describePa(reply);
+}
+
 mesh::LocalIdentity radio_new_identity() {
   RadioNoiseListener rng(radio);
   return mesh::LocalIdentity(&rng);
